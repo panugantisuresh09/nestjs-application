@@ -130,3 +130,17 @@ Nest is an MIT-licensed open source project. It can grow thanks to the sponsors 
 ## License
 
 Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+
+## Commerce REST API
+
+The API is available under `/api` (port `3000` by default). It currently uses in-memory demo data, so changes reset when the server restarts. Configure `FRONTEND_ORIGIN` as a comma-separated list to restrict CORS origins.
+
+| Resource    | Endpoints                                                            |
+| ----------- | -------------------------------------------------------------------- |
+| Vendors     | `GET/POST /api/vendors`, `GET/PATCH/DELETE /api/vendors/:id`         |
+| Products    | `GET/POST /api/products`, `GET/PATCH/DELETE /api/products/:id`       |
+| Orders      | `GET/POST /api/orders`, `GET/PATCH/DELETE /api/orders/:id`           |
+| Settlements | `GET/POST /api/settlements`, `GET/PATCH/DELETE /api/settlements/:id` |
+| Dashboard   | `GET /api/dashboard/summary`                                         |
+
+`POST` and `PATCH` endpoints accept JSON. Invalid required fields return `400`; unknown IDs return `404`; successful deletes return `204`. Start with `npm run start:dev`.

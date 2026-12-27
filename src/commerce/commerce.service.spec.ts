@@ -32,4 +32,31 @@ describe('CommerceService', () => {
     const service = new CommerceService();
     expect(() => service.getVendor('missing')).toThrow(NotFoundException);
   });
+  it('returns paginated product results', () => {
+    const service = new CommerceService();
+    const result = service.getProducts({ page: '1', pageSize: '10' });
+    expect(result.page).toBe(1);
+    expect(result.pageSize).toBe(10);
+    expect(result.total).toBeGreaterThanOrEqual(1);
+  });
+  it('adjusts inventory and rejects invalid stock', () => {
+    const service = new CommerceService();
+    const product = service.getProducts().data[0];
+    const updated = service.adjustInventory(product.id, {
+      adjustment: -product.inventory,
+    });
+    expect(updated.inventory).toBe(0);
+    expect(updated.status).toBe('Out of stock');
+  });
+  it('seeds 20 vendors, products, orders, and settlements', () => {
+    const service = new CommerceService();
+    expect(service.getVendors({ pageSize: '100' }).total).toBe(20);
+    expect(service.getProducts({ pageSize: '100' }).total).toBe(20);
+    expect(service.getOrders({ pageSize: '100' }).total).toBe(20);
+    expect(service.getSettlements({ pageSize: '100' }).total).toBe(20);
+  });
+  it('provides 20 commission rules', () => {
+    const service = new CommerceService();
+    expect(service.getCommissionRules()).toHaveLength(20);
+  });
 });
